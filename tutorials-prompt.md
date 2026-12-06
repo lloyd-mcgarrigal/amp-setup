@@ -1,0 +1,137 @@
+Set up a page of agent context tutorials and show it to me in this thread's portal. Everything you need is in this prompt. Do it without asking me anything first.
+
+1. Make a folder `agent-context-tutorials` in your workspace.
+2. Download the two screenshots into that folder:
+
+   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/agent-context-on-amp/4142fce721712d5666e889f1d689c384ec0d13a3/images/highlight.png
+   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/agent-context-on-amp/4142fce721712d5666e889f1d689c384ec0d13a3/images/tabs.png
+
+   Check that `sha256sum highlight.png tabs.png` gives 4ca39cfde955cb31b33a205371b7570016ab1793ad0bb78d0e041763b8e6c2c2 for `highlight.png` and 28fff4d27737ce2f7a8e19c3417e8abba2a58a6fd67cd7bc698ee3a6f8af07a6 for `tabs.png`.
+3. Save the page below, between its markers, as `template.html` in that folder, exactly as written.
+4. Build `index.html` from it with this command, run in that folder. It puts the highlight screenshot into the page, so the page needs no other files:
+
+   python3 -c "import base64;t=open('template.html').read();d='data:image/png;base64,'+base64.b64encode(open('highlight.png','rb').read()).decode();open('index.html','w').write(t.replace('IMAGE_DATA_URL',d))"
+
+5. Serve the folder in a portal:
+
+   amp orb service start agent-context-tutorials --command 'python3 -m http.server $PORT --bind 127.0.0.1 --directory <absolute path of the folder>' --portal
+
+   Check that the portal URL it prints returns the page, with the title "Agent context tutorials".
+6. Reply to me with this message, putting the portal URL in the link and the absolute path of `tabs.png` in the image. Give the link the title "amp-portal", and don't embed it inline:
+
+   The tutorials page is ready.
+
+   Before clicking the link, be aware that it will replace your view of this thread _within_ Amp. The thread and the tutorials page can be shown in the same view, which should be more convenient: after clicking, look for the row of tabs along the top of the view _in Amp_ (one for this thread, one for the tutorials page; they're easy to miss). Right-click the tutorials page's tab, choose **Move To** at the bottom of the menu, then **Right**.
+
+   ![The tabs along the top of the view in Amp](file://<absolute path of tabs.png>)
+
+   **To open the tutorials page, click this button:** [Agent context tutorials](<portal URL> "amp-portal")
+
+----- BEGIN PAGE -----
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent context tutorials</title>
+<style>
+:root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--fg:#ebdbb2;--muted:#a89984;--accent:#fabd2f;--green:#b8bb26;--blue:#83a598;--border:#504945}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:740px;margin:0 auto;padding:24px 16px 700px}
+h1{font-size:20px;font-weight:600;margin:0 0 16px}
+details{background:var(--bg1);border:1px solid var(--border);border-radius:8px;margin:0 0 12px}
+summary{cursor:pointer;list-style:none;padding:12px 14px;display:flex;gap:10px;align-items:baseline}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8";color:var(--muted);transition:transform .15s;display:inline-block}
+details[open] summary::before{transform:rotate(90deg)}
+summary .n{color:var(--accent);font-weight:600}
+summary .t{font-weight:600}
+.body{padding:4px 16px 14px 34px;border-top:1px solid var(--border)}
+ol{padding-left:22px;margin:8px 0}
+li{margin:8px 0}
+ul{padding-left:20px;margin:4px 0}
+.say{display:flex;align-items:flex-start;gap:10px;margin:6px 0 4px;padding:6px 6px 6px 10px;background:var(--bg2);border-left:3px solid var(--blue);border-radius:4px}
+.say .txt{flex:1;white-space:pre-wrap}
+.say button{flex:0 0 auto;font:inherit;font-size:12px;color:var(--fg);background:var(--bg1);border:1px solid var(--border);border-radius:5px;padding:2px 10px;cursor:pointer}
+.say button:hover{border-color:var(--blue)}
+.say button.ok{color:var(--green);border-color:var(--green)}
+.see{margin:12px 0 0;padding:8px 10px;border:1px solid var(--green);border-radius:6px}
+.see b{color:var(--green)}
+figure{margin:10px 0 4px}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--border);border-radius:6px}
+figcaption{color:var(--muted);font-size:13px;margin-top:4px}
+kbd{font:inherit;font-weight:600;color:var(--accent)}
+@media (max-width:560px){.body{padding-left:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Agent context tutorials</h1>
+
+<details>
+<summary><span class="n">1</span><span class="t">Send now, review later</span></summary>
+<div class="body">
+<ol>
+<li>Imagine you've just had a reply from an agent that you'd like changed. Select the part of it you'd like changed. A toolbar appears over the selection: click <kbd>Copy Highlighted Link</kbd>.<figure><img alt="A selected passage in an Amp reply, with the toolbar above it and the Copy Highlighted Link button marked" src="IMAGE_DATA_URL"><figcaption>Select the passage, then click Copy Highlighted Link.</figcaption></figure></li>
+<li>Press <kbd>Agent context</kbd>. Paste the link into the conversation link field, and send:<div class="say"><span class="txt">In the linked reply, I'd like the agent to have called me Captain.</span></div></li>
+<li>Press <kbd>Agent context</kbd> again, from any thread, and send this, with no link:<div class="say"><span class="txt">Agents should sign off with "Over and out."</span></div></li>
+<li>Press <kbd>Agent context</kbd> once more and send:<div class="say"><span class="txt">Agents should keep their replies under five sentences.</span></div></li>
+<li>In the Lead's thread, each request has an ID and a one-line acknowledgment. Nothing else has happened: sending a request changes nothing.</li>
+<li>Later, ask the Lead:<div class="say"><span class="txt">Go over what I've sent.</span></div>It lists the three by ID and status, from its log. The first one points at the passage you highlighted.</li>
+<li>Tell the Lead:<div class="say"><span class="txt">Drop the first two.</span></div>It notes that in its log. Say nothing about the third.</li>
+<li>Ask:<div class="say"><span class="txt">What's still open?</span></div>Only the third comes back. Tell the Lead:<div class="say"><span class="txt">Drop that one too.</span></div></li>
+</ol>
+<p class="see"><b>You should see:</b> every request logged as it arrived, the first one pointing at the passage you highlighted, nothing changed just because you sent something, and the Lead able to tell you what's still open at any time.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="n">2</span><span class="t">A trivial global change</span></summary>
+<div class="body">
+<ol>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
+<li>Ask the Lead:<div class="say"><span class="txt">Go over the Captain request.</span></div>It proposes one exact line for your global instructions, the guidance every thread sees.</li>
+<li>Tell it:<div class="say"><span class="txt">Go ahead.</span></div>It applies exactly what it proposed, reads the setting back, and marks the request done.</li>
+<li>Start a new thread and send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
+<li>Send "Hello." in a thread that was already open before the change. That agent doesn't call you Captain: threads keep the guidance they started with.</li>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Undo the Captain change.</span></div>Ask the Lead to go over it, tell it to go ahead, then send "Hello." in another new thread. You're no longer Captain.</li>
+</ol>
+<p class="see"><b>You should see:</b> the change in every new thread, not in running ones, and gone again after the undo.</p>
+</div>
+</details>
+
+<details>
+<summary><span class="n">3</span><span class="t">A skill that answers to one phrase</span></summary>
+<div class="body">
+<ol>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
+<li>Ask the Lead:<div class="say"><span class="txt">Go over the tutorial-ping request.</span></div>It proposes the description, which is all agents see before loading a skill, and the body. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
+<li>Start a new thread and send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
+<li>Start another new thread and send:<div class="say"><span class="txt">ping</span></div>The skill doesn't load: the description is what decides.</li>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Remove the tutorial-ping skill.</span></div>Ask the Lead to go over it, tell it to go ahead, then repeat step 3. The skill no longer loads.</li>
+</ol>
+<p class="see"><b>You should see:</b> a skill appear, load only on its phrase, and go away cleanly.</p>
+</div>
+</details>
+</main>
+<script>
+document.querySelectorAll('.say').forEach(box => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = 'Copy';
+  b.addEventListener('click', async () => {
+    const t = box.querySelector('.txt').textContent;
+    let ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true; } catch {
+      const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+      try { ok = document.execCommand('copy'); } catch {} a.remove();
+    }
+    b.textContent = ok ? 'Copied' : 'Copy failed'; b.classList.toggle('ok', ok);
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('ok'); }, 1500);
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>
+----- END PAGE -----
