@@ -3,8 +3,8 @@ Set up a page of agent context tutorials and show it to me in this thread's port
 1. Make a folder `agent-context-tutorials` in your workspace.
 2. Download the two screenshots into that folder:
 
-   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/agent-context-on-amp/4142fce721712d5666e889f1d689c384ec0d13a3/images/highlight.png
-   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/agent-context-on-amp/4142fce721712d5666e889f1d689c384ec0d13a3/images/tabs.png
+   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/highlight.png
+   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/tabs.png
 
    Check that `sha256sum highlight.png tabs.png` gives 4ca39cfde955cb31b33a205371b7570016ab1793ad0bb78d0e041763b8e6c2c2 for `highlight.png` and 28fff4d27737ce2f7a8e19c3417e8abba2a58a6fd67cd7bc698ee3a6f8af07a6 for `tabs.png`.
 3. Save the page below, between its markers, as `template.html` in that folder, exactly as written.
