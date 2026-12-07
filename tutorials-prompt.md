@@ -135,6 +135,19 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <p class="see"><b>You should see:</b> a skill appear after a reload, load on its phrase, and go away cleanly.</p>
 </div>
 </details>
+<details>
+<summary><span class="n">4</span><span class="t">Add the BMAD skills</span></summary>
+<div class="body">
+<p>BMAD is a set of skills worth exploring. With an agent's help, they take you from an idea to something concrete, such as a requirements document or a spec.</p>
+<ol>
+<li>In this practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add the BMAD skills from https://github.com/lloyd-mcgarrigal/amp-setup/tree/8ad2d692b9bd7df55a84ea611a3396fea3af281c/bmad-skills to my personal skills, following its README.</span></div></li>
+<li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the BMAD request.</span></div>It tells you what it will add and where. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
+<li>In this practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Which BMAD skills can you use?</span></div>The agent lists them, such as bmad-brainstorming and bmad-prd.</li>
+</ol>
+<p class="see"><b>You should see:</b> the BMAD skills listed.</p>
+<p>The BMAD skills are now installed in your agent skills repository, so all of your agents can use them. An agent loads one only when you ask for it by name. To remove them, send this in the Agent Context Lead thread:</p><div class="say"><span class="txt">Remove the BMAD skills from my agent skills repository.</span></div>
+</div>
+</details>
 </main>
 <script>
 document.querySelectorAll('.say').forEach(box => {
