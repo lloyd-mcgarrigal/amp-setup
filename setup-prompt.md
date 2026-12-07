@@ -323,14 +323,20 @@ export default function (amp: PluginAPI) {
 		}
 	})
 
-	async function showAction(id: ThreadID) {
-		if (actions.has(id) || await readTarget() === id || actions.has(id)) return
+	function showAction(id: ThreadID) {
+		// Create the button right away, as Amp expects during session start, then take it back off the target thread.
+		if (actions.has(id) || process.env[targetVariable]?.trim() === id) return
 		actions.set(id, amp.threads.get(id).createQuickAction({
 			text: 'Agent context',
 			icon: 'send',
 			action: 'run-command',
 			args: { command },
 		}))
+		void readTarget().then((target) => {
+			if (target !== id) return
+			actions.get(id)?.unsubscribe()
+			actions.delete(id)
+		})
 	}
 	amp.on('session.start', (event) => showAction(event.thread.id))
 	if (amp.activeThread.current) showAction(amp.activeThread.current.id)
