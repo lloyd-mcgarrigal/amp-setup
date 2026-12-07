@@ -1,14 +1,13 @@
-Set up a page of agent context tutorials and show it to me in this thread's portal. Everything you need is in this prompt. Do it now, without asking me anything first. If this is the Agent Context Lead's thread, this is a one-time setup job, not a request to log: do it, and don't add it to the request log or the repository.
+Set up a page of agent context tutorials, served from this thread's portal, and a practice thread for me to do them from. Everything you need is in this prompt. Do it now, without asking me anything first. If this is the Agent Context Lead's thread, this is a one-time setup job, not a request to log: do it, and don't add it to the request log or the repository.
 
 1. Make a folder `~/agent-context-tutorials`, outside any repository.
-2. Download the two screenshots into that folder:
+2. Download the highlight screenshot into that folder:
 
    curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/highlight.png
-   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/tabs.png
 
-   Check that `sha256sum highlight.png tabs.png` gives 4ca39cfde955cb31b33a205371b7570016ab1793ad0bb78d0e041763b8e6c2c2 for `highlight.png` and 28fff4d27737ce2f7a8e19c3417e8abba2a58a6fd67cd7bc698ee3a6f8af07a6 for `tabs.png`.
+   Check that `sha256sum highlight.png` gives 4ca39cfde955cb31b33a205371b7570016ab1793ad0bb78d0e041763b8e6c2c2.
 3. Save the page below, between its markers, as `template.html` in that folder, exactly as written.
-4. Build `index.html` from it with this command, run in that folder. It puts the highlight screenshot into the page, so the page needs no other files:
+4. Build `index.html` from it with this command, run in that folder. It puts the screenshot into the page, so the page needs no other files:
 
    python3 -c "import base64;t=open('template.html').read();d='data:image/png;base64,'+base64.b64encode(open('highlight.png','rb').read()).decode();open('index.html','w').write(t.replace('IMAGE_DATA_URL',d))"
 
@@ -17,15 +16,35 @@ Set up a page of agent context tutorials and show it to me in this thread's port
    amp orb service start agent-context-tutorials --command 'python3 -m http.server $PORT --bind 127.0.0.1 --directory <absolute path of the folder>' --portal
 
    Check that the portal URL it prints returns the page, with the title "Agent context tutorials".
-6. Reply to me with this message, putting the portal URL in the link and the absolute path of `tabs.png` in the image. Give the link the title "amp-portal", and don't embed it inline:
+6. Start the practice thread with `create_thread`: title "Agent context practice", top level, and as its prompt the practice-thread prompt below, between its markers, with `<portal URL>` replaced by the portal URL. Don't change anything else in it.
+7. Reply to me with this message, putting the practice thread's URL in the link:
 
-   The tutorials page is ready.
+   The tutorials are ready. Click into the practice thread to start: you'll open the tutorials from there, and do every step from there.
 
-   Before clicking the link, be aware that it will replace your view of this thread _within_ Amp. The thread and the tutorials page can be shown in the same view, which should be more convenient: after clicking, look for the row of tabs along the top of the view _in Amp_ (one for this thread, one for the tutorials page; they're easy to miss). Right-click the tutorials page's tab, choose **Move To** at the bottom of the menu, then **Right**.
+   [Agent context practice](<practice thread URL>)
+
+----- BEGIN PRACTICE-THREAD PROMPT -----
+This is the practice thread for the agent context tutorials. The user will do the tutorials from here. Do this now, without asking anything first:
+
+1. Download the tabs screenshot, outside any repository, and check it:
+
+   mkdir -p ~/agent-context-practice && cd ~/agent-context-practice
+   curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/tabs.png
+   sha256sum tabs.png
+
+   The hash must be 28fff4d27737ce2f7a8e19c3417e8abba2a58a6fd67cd7bc698ee3a6f8af07a6.
+2. Reply with this message, putting the absolute path of `tabs.png` in the image. Keep the link's title "amp-portal", and don't embed it inline:
+
+   This is the practice thread. Open the tutorials from here, and do every step from this thread.
+
+   Clicking the button below replaces your view of this thread _within_ Amp. The thread and the tutorials page can be shown in the same view, which should be more convenient: after clicking, look for the row of tabs along the top of the view _in Amp_ (one for this thread, one for the tutorials page; they're easy to miss). Right-click the tutorials page's tab, choose **Move To** at the bottom of the menu, then **Right**.
 
    ![The tabs along the top of the view in Amp](file://<absolute path of tabs.png>)
 
    **To open the tutorials page, click this button:** [Agent context tutorials](<portal URL> "amp-portal")
+
+After that reply, treat each later message here as an ordinary request and answer it normally.
+----- END PRACTICE-THREAD PROMPT -----
 
 ----- BEGIN PAGE -----
 <!doctype html>
@@ -73,7 +92,7 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">1</span><span class="t">Send now, review later</span></summary>
 <div class="body">
 <ol>
-<li>Start a new thread. It's your practice thread: you'll use it for all three tutorials. Send:<div class="say"><span class="txt">Write three short paragraphs of lorem ipsum.</span></div></li>
+<li>In the practice thread, send:<div class="say"><span class="txt">Write three short paragraphs of lorem ipsum.</span></div></li>
 <li>Pretend you'd like that reply changed. Select a sentence of it. A toolbar appears over the selection: click <kbd>Copy Highlighted Link</kbd>.<figure><img alt="A selected passage in an Amp reply, with the toolbar above it and the Copy Highlighted Link button marked" src="IMAGE_DATA_URL"><figcaption>Select the passage, then click Copy Highlighted Link.</figcaption></figure></li>
 <li>Press <kbd>Agent context</kbd>, above the message box. Paste the link into the conversation link field, put this in the prompt field, and send:<div class="say"><span class="txt">In the linked passage, the agent should have written in plain English.</span></div></li>
 <li>Press <kbd>Agent context</kbd> again and send this, with no link:<div class="say"><span class="txt">Agents should sign off with "Over and out."</span></div></li>
@@ -91,13 +110,13 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">2</span><span class="t">A trivial global change</span></summary>
 <div class="body">
 <ol>
-<li>In your practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
+<li>In the practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
 <li>Go to the Agent Context Lead thread and ask:<div class="say"><span class="txt">Go over the Captain request.</span></div>It proposes one exact line for your global instructions, the guidance every thread sees.</li>
 <li>Tell it:<div class="say"><span class="txt">Go ahead.</span></div>It applies exactly what it proposed, reads the setting back, and marks the request done.</li>
-<li>Go back to your practice thread. A running thread keeps the guidance it started with until it reloads, so send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
+<li>Go back to the practice thread. A running thread keeps the guidance it started with until it reloads, so send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
 <li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Undo the Captain change.</span></div></li>
 <li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the undo request.</span></div>Then tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
-<li>In your practice thread, send this again:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello again. Is there anything in your instructions about what to call me?</span></div>The agent says there isn't.</li>
+<li>In the practice thread, send this again:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello again. Is there anything in your instructions about what to call me?</span></div>The agent says there isn't.</li>
 </ol>
 <p class="see"><b>You should see:</b> the change take effect after a reload, and go away again after the undo.</p>
 </div>
@@ -107,11 +126,11 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">3</span><span class="t">A skill that answers to one phrase</span></summary>
 <div class="body">
 <ol>
-<li>In your practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
+<li>In the practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
 <li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the tutorial-ping request.</span></div>It proposes the description, which is all agents see before loading a skill, and the body. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
-<li>In your practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
+<li>In the practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
 <li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Remove the tutorial-ping skill.</span></div>In the Agent Context Lead thread, ask it to go over the request, then tell it to go ahead.</li>
-<li>In your practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>No skill loads this time.</li>
+<li>In the practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>No skill loads this time.</li>
 </ol>
 <p class="see"><b>You should see:</b> a skill appear after a reload, load on its phrase, and go away cleanly.</p>
 </div>
