@@ -1,6 +1,6 @@
-Set up a page of agent context tutorials and show it to me in this thread's portal. Everything you need is in this prompt. Do it without asking me anything first.
+Set up a page of agent context tutorials and show it to me in this thread's portal. Everything you need is in this prompt. Do it now, without asking me anything first. If this is the Agent Context Lead's thread, this is a one-time setup job, not a request to log: do it, and don't add it to the request log or the repository.
 
-1. Make a folder `agent-context-tutorials` in your workspace.
+1. Make a folder `~/agent-context-tutorials`, outside any repository.
 2. Download the two screenshots into that folder:
 
    curl -fsSLO https://raw.githubusercontent.com/lloyd-mcgarrigal/amp-setup/4142fce721712d5666e889f1d689c384ec0d13a3/images/highlight.png
@@ -73,16 +73,17 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">1</span><span class="t">Send now, review later</span></summary>
 <div class="body">
 <ol>
-<li>Imagine you've just had a reply from an agent that you'd like changed. Select the part of it you'd like changed. A toolbar appears over the selection: click <kbd>Copy Highlighted Link</kbd>.<figure><img alt="A selected passage in an Amp reply, with the toolbar above it and the Copy Highlighted Link button marked" src="IMAGE_DATA_URL"><figcaption>Select the passage, then click Copy Highlighted Link.</figcaption></figure></li>
-<li>Press <kbd>Agent context</kbd>. Paste the link into the conversation link field, and send:<div class="say"><span class="txt">In the linked reply, I'd like the agent to have called me Captain.</span></div></li>
-<li>Press <kbd>Agent context</kbd> again, from any thread, and send this, with no link:<div class="say"><span class="txt">Agents should sign off with "Over and out."</span></div></li>
+<li>Start a new thread. It's your practice thread: you'll use it for all three tutorials. Send:<div class="say"><span class="txt">Write three short paragraphs of lorem ipsum.</span></div></li>
+<li>Pretend you'd like that reply changed. Select a sentence of it. A toolbar appears over the selection: click <kbd>Copy Highlighted Link</kbd>.<figure><img alt="A selected passage in an Amp reply, with the toolbar above it and the Copy Highlighted Link button marked" src="IMAGE_DATA_URL"><figcaption>Select the passage, then click Copy Highlighted Link.</figcaption></figure></li>
+<li>Press <kbd>Agent context</kbd>, above the message box. Paste the link into the conversation link field, put this in the prompt field, and send:<div class="say"><span class="txt">In the linked passage, the agent should have written in plain English.</span></div></li>
+<li>Press <kbd>Agent context</kbd> again and send this, with no link:<div class="say"><span class="txt">Agents should sign off with "Over and out."</span></div></li>
 <li>Press <kbd>Agent context</kbd> once more and send:<div class="say"><span class="txt">Agents should keep their replies under five sentences.</span></div></li>
-<li>In the Lead's thread, each request has an ID and a one-line acknowledgment. Nothing else has happened: sending a request changes nothing.</li>
-<li>Later, ask the Lead:<div class="say"><span class="txt">Go over what I've sent.</span></div>It lists the three by ID and status, from its log. The first one points at the passage you highlighted.</li>
-<li>Tell the Lead:<div class="say"><span class="txt">Drop the first two.</span></div>It notes that in its log. Say nothing about the third.</li>
+<li>Go back to the Agent Context Lead thread. Each request has an ID and a one-line acknowledgment. Nothing else has happened: sending a request changes nothing.</li>
+<li>Ask the Lead:<div class="say"><span class="txt">Go over what I've sent.</span></div>It lists the three by ID and status. The first one points at the sentence you highlighted.</li>
+<li>Tell the Lead:<div class="say"><span class="txt">Drop the first two.</span></div></li>
 <li>Ask:<div class="say"><span class="txt">What's still open?</span></div>Only the third comes back. Tell the Lead:<div class="say"><span class="txt">Drop that one too.</span></div></li>
 </ol>
-<p class="see"><b>You should see:</b> every request logged as it arrived, the first one pointing at the passage you highlighted, nothing changed just because you sent something, and the Lead able to tell you what's still open at any time.</p>
+<p class="see"><b>You should see:</b> every request logged as it arrived, the first one pointing at the sentence you highlighted, nothing changed just because you sent something, and the Lead able to tell you what's still open at any time.</p>
 </div>
 </details>
 
@@ -90,14 +91,15 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">2</span><span class="t">A trivial global change</span></summary>
 <div class="body">
 <ol>
-<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
-<li>Ask the Lead:<div class="say"><span class="txt">Go over the Captain request.</span></div>It proposes one exact line for your global instructions, the guidance every thread sees.</li>
+<li>In your practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
+<li>Go to the Agent Context Lead thread and ask:<div class="say"><span class="txt">Go over the Captain request.</span></div>It proposes one exact line for your global instructions, the guidance every thread sees.</li>
 <li>Tell it:<div class="say"><span class="txt">Go ahead.</span></div>It applies exactly what it proposed, reads the setting back, and marks the request done.</li>
-<li>Start a new thread and send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
-<li>Send "Hello." in a thread that was already open before the change. That agent doesn't call you Captain: threads keep the guidance they started with.</li>
-<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Undo the Captain change.</span></div>Ask the Lead to go over it, tell it to go ahead, then send "Hello." in another new thread. You're no longer Captain.</li>
+<li>Go back to your practice thread. A running thread keeps the guidance it started with until it reloads, so send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Undo the Captain change.</span></div></li>
+<li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the undo request.</span></div>Then tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
+<li>In your practice thread, send this again:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello again. Is there anything in your instructions about what to call me?</span></div>The agent says there isn't.</li>
 </ol>
-<p class="see"><b>You should see:</b> the change in every new thread, not in running ones, and gone again after the undo.</p>
+<p class="see"><b>You should see:</b> the change take effect after a reload, and go away again after the undo.</p>
 </div>
 </details>
 
@@ -105,13 +107,13 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">3</span><span class="t">A skill that answers to one phrase</span></summary>
 <div class="body">
 <ol>
-<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
-<li>Ask the Lead:<div class="say"><span class="txt">Go over the tutorial-ping request.</span></div>It proposes the description, which is all agents see before loading a skill, and the body. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
-<li>Start a new thread and send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
-<li>Start another new thread and send:<div class="say"><span class="txt">ping</span></div>The skill doesn't load: the description is what decides.</li>
-<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Remove the tutorial-ping skill.</span></div>Ask the Lead to go over it, tell it to go ahead, then repeat step 3. The skill no longer loads.</li>
+<li>In your practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
+<li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the tutorial-ping request.</span></div>It proposes the description, which is all agents see before loading a skill, and the body. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
+<li>In your practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
+<li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Remove the tutorial-ping skill.</span></div>In the Agent Context Lead thread, ask it to go over the request, then tell it to go ahead.</li>
+<li>In your practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>No skill loads this time.</li>
 </ol>
-<p class="see"><b>You should see:</b> a skill appear, load only on its phrase, and go away cleanly.</p>
+<p class="see"><b>You should see:</b> a skill appear after a reload, load on its phrase, and go away cleanly.</p>
 </div>
 </details>
 </main>
