@@ -92,7 +92,7 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">1</span><span class="t">Send now, review later</span></summary>
 <div class="body">
 <ol>
-<li>In the practice thread, send:<div class="say"><span class="txt">Write three short paragraphs of lorem ipsum.</span></div></li>
+<li>In this practice thread, send:<div class="say"><span class="txt">Write three short paragraphs of lorem ipsum.</span></div></li>
 <li>Pretend you'd like that reply changed. Select a sentence of it. A toolbar appears over the selection: click <kbd>Copy Highlighted Link</kbd>.<figure><img alt="A selected passage in an Amp reply, with the toolbar above it and the Copy Highlighted Link button marked" src="IMAGE_DATA_URL"><figcaption>Select the passage, then click Copy Highlighted Link.</figcaption></figure></li>
 <li>Press <kbd>Agent context</kbd>, above the message box. Paste the link into the conversation link field, put this in the prompt field, and send:<div class="say"><span class="txt">In the linked passage, the agent should have written in plain English.</span></div></li>
 <li>Press <kbd>Agent context</kbd> again and send this, with no link:<div class="say"><span class="txt">Agents should sign off with "Over and out."</span></div></li>
@@ -110,13 +110,13 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">2</span><span class="t">A trivial global change</span></summary>
 <div class="body">
 <ol>
-<li>In the practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
+<li>In this practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Have every agent call me Captain.</span></div></li>
 <li>Go to the Agent Context Lead thread and ask:<div class="say"><span class="txt">Go over the Captain request.</span></div>It proposes one exact line for your global instructions, the guidance every thread sees.</li>
 <li>Tell it:<div class="say"><span class="txt">Go ahead.</span></div>It applies exactly what it proposed, reads the setting back, and marks the request done.</li>
-<li>Go back to the practice thread. A running thread keeps the guidance it started with until it reloads, so send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
+<li>Go back to this practice thread. A running thread keeps the guidance it started with until it reloads, so send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello.</span></div>The agent calls you Captain.</li>
 <li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Undo the Captain change.</span></div></li>
 <li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the undo request.</span></div>Then tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
-<li>In the practice thread, send this again:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello again. Is there anything in your instructions about what to call me?</span></div>The agent says there isn't.</li>
+<li>In this practice thread, send this again:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">Hello again. Is there anything in your instructions about what to call me?</span></div>The agent says there isn't.</li>
 </ol>
 <p class="see"><b>You should see:</b> the change take effect after a reload, and go away again after the undo.</p>
 </div>
@@ -126,11 +126,11 @@ kbd{font:inherit;font-weight:600;color:var(--accent)}
 <summary><span class="n">3</span><span class="t">A skill that answers to one phrase</span></summary>
 <div class="body">
 <ol>
-<li>In the practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
+<li>In this practice thread, press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Add a skill called tutorial-ping. Agents load it only when the user types exactly "tutorial ping", and it tells them to reply "Pong from the tutorial skill."</span></div></li>
 <li>In the Agent Context Lead thread, ask:<div class="say"><span class="txt">Go over the tutorial-ping request.</span></div>It proposes the description, which is all agents see before loading a skill, and the body. Tell it:<div class="say"><span class="txt">Go ahead.</span></div></li>
-<li>In the practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
+<li>In this practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>The agent loads the skill, which shows in its tool calls, and replies "Pong from the tutorial skill."</li>
 <li>Press <kbd>Agent context</kbd> and send:<div class="say"><span class="txt">Remove the tutorial-ping skill.</span></div>In the Agent Context Lead thread, ask it to go over the request, then tell it to go ahead.</li>
-<li>In the practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>No skill loads this time.</li>
+<li>In this practice thread, send:<div class="say"><span class="txt">Reload your configuration.</span></div>Then send:<div class="say"><span class="txt">tutorial ping</span></div>No skill loads this time.</li>
 </ol>
 <p class="see"><b>You should see:</b> a skill appear after a reload, load on its phrase, and go away cleanly.</p>
 </div>
