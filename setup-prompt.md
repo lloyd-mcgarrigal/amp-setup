@@ -29,7 +29,7 @@ Your first reply is always a short introduction, even if setup could run without
 - **What this is:** a thread that keeps the guidance their agents work from, and keeps track of the examples they send it.
 - **What you will set up:**
   - a project repository holding the canonical files and a request log
-  - the `agent-context` plugin, which adds an **Agent context** button to every thread
+  - the `agent-context` plugin, which adds an **Agent context** button to every thread except this one
   - this thread as the button's target, renamed to "Agent Context Lead"
 - **What they'll need to do:** the few steps only a person can do, such as confirming a dialog. You'll tell them each one when you reach it.
 - **How they'll use it:** when an agent does something it shouldn't, or doesn't do something it should, they press **Agent context** in that thread. They say what should change and, if they like, add a link to exactly what the agent said. The best link is a highlight link: select the part of the message that shows the problem, then click **Copy Highlighted Link** in the toolbar that appears over the selection. Show them the attached screenshot for this. They can send requests whenever they come up and come back later to go over them with you.
@@ -181,7 +181,7 @@ One entry per request, newest first. IDs are never reused. Statuses: new, invest
 
 Save this as `agent-context.ts`, both at the root of the personal plugins repository and as `plugins/agent-context.ts` in this project's repository. It adds:
 
-- the **Agent context** button and command, which send a request, with an optional conversation link, straight to the target thread as a user message
+- the **Agent context** button and command, which send a request, with an optional conversation link, straight to the target thread as a user message. The button appears in every thread except the target, and the command refuses to send from the target to itself
 - the **Agent Context: Make this thread the target** command, which stores the thread's ID in the user variable `AGENT_CONTEXT_THREAD_ID`
 - the `register_agent_context_target` tool, which does the same after the user confirms
 
@@ -197,6 +197,18 @@ const threadIDPattern = /^T-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9
 export default function (amp: PluginAPI) {
 	const actions = new Map<ThreadID, QuickAction>()
 	const pending = new Set<ThreadID | undefined>()
+
+	async function readTarget(): Promise<ThreadID | undefined> {
+		try {
+			const result = await amp.$`amp secrets get ${targetVariable} --user`
+			// In a multiplayer thread Amp refuses to read user secrets, so fall back to the copy Amp injects into
+			// the environment. It can lag a re-registration until the orb restarts.
+			const value = result.exitCode === 0 ? result.stdout.trim() : (process.env[targetVariable] ?? '').trim()
+			return threadIDPattern.test(value) ? value as ThreadID : undefined
+		} catch {
+			return undefined
+		}
+	}
 
 	async function registerTarget(ctx: Pick<PluginCommandContext, 'thread' | 'ui'>, signal?: AbortSignal) {
 		if (!ctx.thread) return 'Open a thread before registering an agent-context target.'
@@ -215,6 +227,8 @@ export default function (amp: PluginAPI) {
 		} catch {
 			return 'Target registration was not confirmed. Check the personal AGENT_CONTEXT_THREAD_ID environment variable before trying again.'
 		}
+		actions.get(id)?.unsubscribe()
+		actions.delete(id)
 		return `Agent-context target set to ${url}. Other threads will use it on their next send.`
 	}
 
@@ -244,18 +258,13 @@ export default function (amp: PluginAPI) {
 		if (pending.has(source)) return
 		pending.add(source)
 		try {
-			let destination: ThreadID
-			try {
-				const result = await amp.$`amp secrets get ${targetVariable} --user`
-				// In a multiplayer thread Amp refuses to read user secrets, so fall back to the copy Amp injects into
-				// the environment. It can lag a re-registration until the orb restarts.
-				const value = result.exitCode === 0 ? result.stdout.trim() : (process.env[targetVariable] ?? '').trim()
-				if (!threadIDPattern.test(value)) {
-					throw new Error('Target unavailable')
-				}
-				destination = value as ThreadID
-			} catch {
+			const destination = await readTarget()
+			if (!destination) {
 				await ctx.ui.notify('Could not read your agent-context target. Nothing was sent. In the destination thread, run “Agent Context: Make this thread the target”, then try again.')
+				return
+			}
+			if (source === destination) {
+				await ctx.ui.notify('This is the agent-context thread itself, so there is nowhere to send from here. Nothing was sent. Use Agent context from another thread, or type your request here.')
 				return
 			}
 			const destinationURL = new URL(`/threads/${destination}`, amp.system.ampURL).href
@@ -314,8 +323,8 @@ export default function (amp: PluginAPI) {
 		}
 	})
 
-	function showAction(id: ThreadID) {
-		if (actions.has(id)) return
+	async function showAction(id: ThreadID) {
+		if (actions.has(id) || await readTarget() === id || actions.has(id)) return
 		actions.set(id, amp.threads.get(id).createQuickAction({
 			text: 'Agent context',
 			icon: 'send',
