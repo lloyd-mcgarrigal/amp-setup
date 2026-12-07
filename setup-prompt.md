@@ -66,7 +66,7 @@ Do these in order once the user says to start. Stop at any step that fails, and 
 
    Commit and push.
 5. **Install the plugin.** The plugin is served from the personal plugins repository. Clone it with `amp clone user-plugins`, add `agent-context.ts` at its root, and commit and push. Then reload plugins; if you have no tool for that, ask the user to reload. If the plugins repository can't be cloned or pushed, stop and tell the user.
-6. **Make this thread the target.** Call `register_agent_context_target` if you now have it; it asks the user to confirm in a dialog. Otherwise, ask the user to open the command palette in this thread and run **Agent Context: Make this thread the target**. Either way, the user confirms.
+6. **Make this thread the target.** Set the personal environment variable `AGENT_CONTEXT_THREAD_ID` to this thread's ID with the `manage_amp` tool (topic `environment_variables`, operation `set`, scope `personal`). Don't use the plugin's register command or `amp secrets set` for this: code running in an orb can't change account settings. Read the value back with `amp secrets get AGENT_CONTEXT_THREAD_ID --user`, then reload configuration so the **Agent context** button leaves this thread.
 7. **Test it.** Ask the user to open any other thread, press **Agent context**, and send a test request. When it arrives here, log it as a test, reply, and mark it done.
 8. **Finish.** Tell the user setup is complete. Remind them in two or three lines how to send requests and how to ask you to go over them. Update `docs/guidance-map.md` with the plugin and target, and commit and push.
 
@@ -143,7 +143,7 @@ When something needs the user, such as confirming a dialog, running a command, o
 - Agents see only a skill's `description` before loading it, and it's limited to 1024 characters. Many skill problems are description problems.
 - A push to a repository Amp serves from goes live at once. That's why nothing changes before approval.
 - In a multiplayer thread, the plugin can't read user variables directly and uses the orb's copy, which can lag a change of target until the orb restarts.
-- If this thread is ever replaced, the new thread clones this repository, runs **Agent Context: Make this thread the target**, and carries on from these files.
+- If this thread is ever replaced, the new thread clones this repository, sets the personal environment variable `AGENT_CONTEXT_THREAD_ID` to its own ID with the `manage_amp` tool, and carries on from these files.
 
 ## Records
 
